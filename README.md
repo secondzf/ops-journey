@@ -4,5 +4,5 @@
 
 2026.11.30 day1
 很久没有好好学习了，希望未来能坚持下去
-今天装好基础的linux，Ubuntn-24.04，接到vscode
+今天装好基础的linux，Ubuntn-24.04，接到vscode，完成github的ssh配置
 may all the beauty be blessed
