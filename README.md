@@ -1,4 +1,5 @@
 # ops-journey
+
 这是我个人学习linux、ops，以及一些运维相关的工作的项目
 在这里做个打卡和记录吧
 
@@ -9,3 +10,6 @@ may all the beauty be blessed
 
 2026.12.01 day1
 基本的运维命令，见day01.md
+
+2026.12.02 day2
+文件权限管理，见day02.md
