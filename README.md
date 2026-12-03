@@ -13,3 +13,6 @@ may all the beauty be blessed
 
 2026.12.02 day2
 文件权限管理，见day02.md
+
+2026.12.03 day3
+开始玩bandit了，前几关难度还算简单，其实至少玩过的这几关理论上都可以穷举hhhh，文件数量少的时候暴力破解不失为一种办法。今天的学习记录在day03.md

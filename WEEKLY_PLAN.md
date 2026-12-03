@@ -1,7 +1,7 @@
-0# 运维与 AI 工程化周计划（2026.12.01 – 2029.03）
+# 运维与 AI 工程化周计划（2026.12.01 – 2029.03）
 
 > **执行基准**：每天投入 **1–2 小时**（每周 **7–14 小时**），不设整月空档期；春节或考试周可降为每天 30 分钟轻量复盘，保持不断档。  
-> **记录规范**：每日实操记录写入 `dayXX.md`，脚本沉淀到 `scripts/`，故障复盘写入 `postmortems/`；每周日用 15 分钟勾选本周验收项。
+> **记录规范**：每日实操记录写入 `record/dayXX.md`，脚本沉淀到 `scripts/`，故障复盘写入 `postmortems/`；每周日用 15 分钟勾选本周验收项。
 
 ---
 
@@ -21,18 +21,18 @@
 ### 第 1 个月：Linux 核心与 Bash 实战（2026.12）
 
 #### W01（2026-12-01 ~ 2026-12-06）：系统体检、权限与进程基础
-- **已落地起点**：
-  - [x] `2026-12-01 (Day 01)`：完成主机信息、CPU/内存/磁盘、端口 `ss -tulnp`、网卡 `ip a`、`syslog`、`dmesg` 排查（解决 WSL 磁盘压缩警告）、`du`、`ps -ef`（见 `day01.md`）
-  - [x] `2026-12-02 (Day 02)`：编写首个系统体检脚本 `scripts/health-check.sh`
-- **本周继续接触**：
+- **已完成（Day 01 – Day 02）**：
+  - [x] `2026-12-01 (Day 01)`：完成主机信息、CPU/内存/磁盘、端口 `ss -tulnp`、网卡 `ip a`、`syslog`、`dmesg` 排查（解决 WSL NTFS 压缩警告）、`du`、`ps -ef`（见 `record/day01.md`）
+  - [x] `2026-12-02 (Day 02)`：完成目录与文件管理（`mkdir`/`touch`/`mv`）、`ls -lah` 权限拆解、`chmod +x/-x`、Shebang 与 `$(...)` 命令替换、后台进程 `&` + `grep [s]leep` + `kill`、WSL2 镜像网络与 GitHub SSH 443 穿透，并产出 `scripts/health-check.sh` 与 `scripts/day02review.sh`（见 `record/day02.md`）
+- **本周剩余内容（Day 03 – Day 06）**：
   - Linux 目录结构（`/etc`、`/var/log`、`/usr`、`/tmp`、`/proc`）与文件查找（`find`、`which`、`stat`）
-  - 用户与权限体系：`chmod`（数字/符号）、`chown`、默认权限 `umask`、`sudo` 与 `/etc/sudoers` 基本概念
-  - 进程控制：前后台作业（`&`、`jobs`、`fg`）、信号（`kill -15` vs `kill -9`）、`pgrep`/`pkill`、`nohup`
+  - 用户与权限进阶：`chown`、数字权限实战（`chmod 755/644/600`）、`umask`、`/etc/passwd`、`/etc/group`、`id`、`sudo`
+  - 进程控制进阶：`jobs`/`fg`/`bg`、信号区别（`kill -15` vs `kill -9`）、`pgrep`/`pkill`、`nohup`
   - 实战游戏：OverTheWire Bandit 第 0–10 关
 - **本周目标**：
   - [ ] 看到任何权限报错（`Permission denied`）能通过 `ls -l` 和 `id` 在 1 分钟内定位原因
-  - [ ] 独立完成 Bandit Level 0–10 并在笔记本/仓库记下用到的命令
-  - [ ] 每日保持 1–2 小时实操，提交 `day02.md`–`day06.md`
+  - [ ] 独立完成 Bandit Level 0–10 并在 `record/` 记下用到的命令
+  - [ ] 每日保持 1–2 小时实操，补齐 `record/day03.md`–`record/day06.md`（`day03.md` 已建好占位）
 
 #### W02（2026-12-07 ~ 2026-12-13）：文本三剑客、管道重定向与 Bandit 进阶
 - **接触内容**：
@@ -453,10 +453,10 @@
 
 ---
 
-## 本周（2026-12-02 ~ 2026-12-06）马上可做的 Day 02–Day 06 建议
+## 本周进度追踪（2026-12-01 ~ 2026-12-06）
 
-1. **Day 02（今天）**：把 `ls -la /etc /var/log` 常见目录过一遍，动手练 `chmod`/`chown`/`umask` 和 `sudo` 权限实验，做完 Bandit Level 0–4。
-2. **Day 03**：练习 `find` 按大小/时间/权限查找文件；练 `ps`、`pgrep`、`kill -15`、`nohup`，做完 Bandit Level 5–7。
-3. **Day 04**：系统梳理 `/etc/passwd`、`/etc/group`、`id`、`groups` 与普通用户/root 权限边界，做完 Bandit Level 8–10。
-4. **Day 05**：复习本周所有命令（不看笔记默写排查），把遇到的问题记到 `day05.md`。
-5. **Day 06（周日）**：整理 `scripts/health-check.sh` 思路，检查 Git 提交记录，预览下周“文本三剑客”任务。
+- **Day 01 – Day 02（已完成）**：见 `record/day01.md`、`record/day02.md`、`scripts/health-check.sh`、`scripts/day02review.sh`。
+1. **Day 03（12-03）**：逛一遍 `/etc`、`/var/log`、`/proc`，练习 `find`（按名称/大小/时间/权限查找）、`which`、`stat`，通关 Bandit Level 0–4（记录到已建好的 `record/day03.md`）。
+2. **Day 04（12-04）**：实战 `chown`、`chmod` 数字权限、`umask`、`id`、`/etc/passwd` 与 `/etc/group`、`sudo`，通关 Bandit Level 5–7。
+3. **Day 05（12-05）**：练习 `jobs`/`fg`/`bg`、`pgrep`/`pkill`、`kill -15` vs `kill -9`、`nohup`，通关 Bandit Level 8–10。
+4. **Day 06（12-06 周日）**：不看笔记复习本周所有命令并写入 `record/day06.md`，检查 Git 提交记录，预览 W02“文本三剑客”任务。
