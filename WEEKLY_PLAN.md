@@ -21,29 +21,31 @@
 ### 第 1 个月：Linux 核心与 Bash 实战（2026.12）
 
 #### W01（2026-12-01 ~ 2026-12-06）：系统体检、权限与进程基础
-- **已完成（Day 01 – Day 02）**：
-  - [x] `2026-12-01 (Day 01)`：完成主机信息、CPU/内存/磁盘、端口 `ss -tulnp`、网卡 `ip a`、`syslog`、`dmesg` 排查（解决 WSL NTFS 压缩警告）、`du`、`ps -ef`（见 `record/day01.md`）
-  - [x] `2026-12-02 (Day 02)`：完成目录与文件管理（`mkdir`/`touch`/`mv`）、`ls -lah` 权限拆解、`chmod +x/-x`、Shebang 与 `$(...)` 命令替换、后台进程 `&` + `grep [s]leep` + `kill`、WSL2 镜像网络与 GitHub SSH 443 穿透，并产出 `scripts/health-check.sh` 与 `scripts/day02review.sh`（见 `record/day02.md`）
-- **本周剩余内容（Day 03 – Day 06）**：
-  - Linux 目录结构（`/etc`、`/var/log`、`/usr`、`/tmp`、`/proc`）与文件查找（`find`、`which`、`stat`）
-  - 用户与权限进阶：`chown`、数字权限实战（`chmod 755/644/600`）、`umask`、`/etc/passwd`、`/etc/group`、`id`、`sudo`
-  - 进程控制进阶：`jobs`/`fg`/`bg`、信号区别（`kill -15` vs `kill -9`）、`pgrep`/`pkill`、`nohup`
-  - 实战游戏：OverTheWire Bandit 第 0–10 关
-- **本周目标**：
-  - [ ] 看到任何权限报错（`Permission denied`）能通过 `ls -l` 和 `id` 在 1 分钟内定位原因
-  - [ ] 独立完成 Bandit Level 0–10 并在 `record/` 记下用到的命令
-  - [ ] 每日保持 1–2 小时实操，补齐 `record/day03.md`–`record/day06.md`（`day03.md` 已建好占位）
+- **已归档完成（Day 01 – Day 05）**：
+  - [x] `2026-12-01 (Day 01)`：主机信息、CPU/内存/磁盘、端口 `ss -tulnp`、网卡 `ip a`、`syslog`、`dmesg` 排查（解决 WSL NTFS 压缩警告）、`du`、`ps -ef`（见 `record/day01.md`）
+  - [x] `2026-12-02 (Day 02)`：目录与文件管理（`mkdir`/`touch`/`mv`）、`ls -lah` 权限拆解、`chmod +x/-x`、Shebang 与 `$(...)` 命令替换、后台 `&` + `grep [s]leep` + `kill`、WSL2 镜像网络与 GitHub SSH 443 穿透，产出 `scripts/health-check.sh` 与 `scripts/day02review.sh`（见 `record/day02.md`）
+  - [x] `2026-12-03 (Day 03)`：`/etc`、`/var/log`、`/proc` 目录巡检、`which`/`stat`/`find`（`-name/-type/-size/-mtime/-perm`）、配置 `.gitignore` 保护密码文件，通关 **Bandit Level 0–4**（见 `record/day03.md`）
+  - [x] `2026-12-04 (Day 04)`：`id`/`groups`、`/etc/passwd` 与 `/etc/group`、`umask`/`chown`/`sudo -l`、`file` 识别真实类型、全盘 `find -user`，通关 **Bandit Level 5–7**（见 `record/day04.md`）
+  - [x] `2026-12-05 (Day 05)`：`jobs`/`fg`/`bg`、`pgrep`/`pkill`、`kill -15` vs `kill -9`（冻结进程信号验证）、`nohup`；通关 **Bandit Level 8**，并提前开启 W02 文本统计基础（`cut`/`sort`/`uniq`/`wc`/`grep -i/-v/-n/-c/-E`）
+- **本周收尾内容（Day 06）**：
+  - 整理 `record/day05.md`（可含 Day 05–06 内容）并复习 W01 全部核心命令
+  - 配合 W02 的 `strings` / `base64` 顺手推进 Bandit Level 9–10
+- **本周目标（修订版）**：
+  - [x] 看到任何权限报错（`Permission denied`）能通过 `ls -l`/`stat` 和 `id` 在 1 分钟内定位原因
+  - [x] 独立完成 **Bandit Level 0–7** 并在 `record/` 记下用到的命令（实际已打通至 Level 8）
+  - [ ] 补齐本周最后一份复盘记录 `record/day05.md` / `day06.md`，完成 W01 零笔记自测
 
 #### W02（2026-12-07 ~ 2026-12-13）：文本三剑客、管道重定向与 Bandit 进阶
-- **接触内容**：
-  - 输入输出重定向（`>`、`>>`、`2>&1`、`/dev/null`）与管道组合
-  - `grep`（正则、`-i/-v/-E/-r/-n`）、`sort`、`uniq -c`、`wc -l`、`cut`
+- **已先行完成**：
+  - [x] `cut`、`sort`、`uniq`、`wc`、`grep`（`-i/-v/-E/-n/-c`）日志统计与 **Bandit Level 8**
+- **本周继续接触**：
+  - 输入输出重定向（`>`、`>>`、`2>&1`、`/dev/null`）与 `strings`、`base64`、`tr`、压缩归档（`tar`/`gzip`）
   - `sed`（替换、删行、只改匹配行）与 `awk`（按列提取、条件过滤、简单求和）
-  - 实战游戏：OverTheWire Bandit 第 11–20 关
+  - 实战游戏：OverTheWire **Bandit 第 9–15 关**（匹配文本处理、编码、压缩与本地端口连接）
 - **本周目标**：
   - [ ] 能用一条管道命令从 `/var/log/syslog` 统计出现次数最多的 Top 10 关键词或报错模块
   - [ ] 升级 `scripts/health-check.sh`：增加阈值判断（如内存可用率或磁盘使用率超 80% 输出警告）
-  - [ ] 完成 Bandit Level 11–20
+  - [ ] 完成 **Bandit Level 9–15**
 
 #### W03（2026-12-14 ~ 2026-12-20）：systemd 服务管理、日志与定时任务
 - **接触内容**：
@@ -51,6 +53,7 @@
   - 自己编写一个最简 `.service` unit 文件托管后台脚本
   - `journalctl` 排查服务日志（`-u`、`-f`、`--since`、`-p err`）
   - 定时任务：`crontab -e` 语法与 `systemd timer` 对比；软链接 `ln -s` 与硬链接、`df -i`（inode 概念）
+  - 实战延伸：Bandit 第 21–24 关（`cron` 定时任务专项）
 - **本周目标**：
   - [ ] 亲手把一个死循环或定时心跳脚本注册成 `systemd` 服务，并模拟挂掉后自动拉起（`Restart=always`）
   - [ ] 配通一条 `cron` 任务，让 `health-check.sh` 每小时把输出追加到日志文件并能通过日志验证执行成功
@@ -453,10 +456,12 @@
 
 ---
 
-## 本周进度追踪（2026-12-01 ~ 2026-12-06）
+## 本周与近期进度追踪（已归档至 Day 05）
 
-- **Day 01 – Day 02（已完成）**：见 `record/day01.md`、`record/day02.md`、`scripts/health-check.sh`、`scripts/day02review.sh`。
-1. **Day 03（12-03）**：逛一遍 `/etc`、`/var/log`、`/proc`，练习 `find`（按名称/大小/时间/权限查找）、`which`、`stat`，通关 Bandit Level 0–4（记录到已建好的 `record/day03.md`）。
-2. **Day 04（12-04）**：实战 `chown`、`chmod` 数字权限、`umask`、`id`、`/etc/passwd` 与 `/etc/group`、`sudo`，通关 Bandit Level 5–7。
-3. **Day 05（12-05）**：练习 `jobs`/`fg`/`bg`、`pgrep`/`pkill`、`kill -15` vs `kill -9`、`nohup`，通关 Bandit Level 8–10。
-4. **Day 06（12-06 周日）**：不看笔记复习本周所有命令并写入 `record/day06.md`，检查 Git 提交记录，预览 W02“文本三剑客”任务。
+- [x] **Day 01（12-01）**：系统体检、端口/网卡/日志排查 → `record/day01.md`
+- [x] **Day 02（12-02）**：文件权限、`chmod`、Shebang、后台进程 → `record/day02.md`
+- [x] **Day 03（12-03）**：核心目录、`which`/`stat`/`find`、Bandit 0–4 → `record/day03.md`
+- [x] **Day 04（12-04）**：用户/组、`umask`/`chown`/`sudo -l`、`file`、Bandit 5–7 → `record/day04.md`
+- [x] **Day 05（12-05）**：`jobs`/`fg`/`bg`/`pgrep`/`pkill`/`nohup`、Bandit 8、提前开启 `cut`/`sort`/`uniq`/`wc`/`grep`
+- [ ] **Day 06（12-06）**：用 `strings` / `base64` 打通 Bandit 9–10，学习 W02 `sed` 与 `awk` 基础，整理 `record/day05.md` / `day06.md`
+- [ ] **Day 07（12-07）**：**W01 七天总复习 + 不看笔记实战测验**，并升级 `scripts/health-check.sh` 阈值告警
