@@ -174,10 +174,14 @@
 - **本周目标**：
   - [ ] 一条 `docker compose up -d` 拉起 Web + Postgres + Redis + Nginx，验证删除并重建数据库容器后数据无损
 
-#### W18（2027-03-29 ~ 2027-04-04）：容器实战巩固 + 【开源穿插 ③】
-- **接触内容**：容器安全与资源限制（`mem_limit` / `cpus`）、排查容器启动失败/OOM；**寻找 1 个缺少或需要优化 `Dockerfile`/`compose.yaml` 的开源 AI/Python 小项目**尝试提 PR
+#### W18（2027-03-29 ~ 2027-04-04）：容器实战巩固 + 旧课设工程化重构 + 【开源穿插 ③】
+- **接触内容**：
+  - 容器安全与资源限制（`mem_limit` / `cpus`）、排查容器启动失败/OOM
+  - **旧项目救活实战**：拉取自己的 [`fingerprint-enhancement-gan`](https://github.com/secondzf/fingerprint-enhancement-gan) 课设，清理写死路径与环境依赖，补齐 `requirements.txt`、`Dockerfile`（CPU 推理模式）与一键复现 `README.md`
+  - **【开源穿插 ③】**：寻找 1 个缺少或需要优化 `Dockerfile`/`compose.yaml` 的开源 AI/Python 小项目尝试提 PR
 - **本周目标**：
   - [ ] 学会 `docker stats` 与 `docker events` 排障，向开源项目提交或筹备容器化相关 PR
+  - [ ] 让 `fingerprint-enhancement-gan` 做到任何机器一条 `docker run` 即可稳定复现推理，彻底消灭环境/路径报错
 
 ---
 
