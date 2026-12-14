@@ -119,6 +119,8 @@ second@DESKTOP-I6EEPPQ:/tmp/rev13$ journalctl -u cron -n 10 --no-pager
 ...
 
 # 主动用 awk + sort | uniq -c 聚合去重开机错误日志
+# 注：想“从第 N 列一直取到行尾”并保留冒号，最简写法是 cut -d' ' -f5-（-f5- 表示第5列到行尾），
+# 或用 awk 清空前4列：awk '{$1=$2=$3=$4=""; print $0}'
 second@DESKTOP-I6EEPPQ:/tmp/rev13$ journalctl -b -p err --no-pager | awk -F':' '{print $4,$5,$6,$7}' | sort | uniq -c | sort -nr
     129  WSL (180) ERROR  CheckConnection  getaddrinfo() failed  -5
       8  misc dxg  dxgk  dxgkio_query_adapter_info  Ioctl failed
