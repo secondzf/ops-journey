@@ -41,7 +41,7 @@ second@DESKTOP-I6EEPPQ:~/ops-journey$ crontab -l
 - `crontab -l`：查看当前用户的定时任务列表；`crontab -e`：编辑定时任务；`crontab -r`：清空当前用户的所有定时任务
 - 在文件末尾追加测试任务（**必须写绝对路径**，并用 `>>` 追加日志 + `2>&1` 合并报错）：
   ```cron
-  * * * * * /home/second/ops-journey/scripts/health-check.sh >> /tmp/health_cron.log 2>&1
+  * * * * * /home/second/ops-journey/scripts/health_check.sh >> /tmp/health_cron.log 2>&1
   ```
 - 清理测试任务：用 `crontab -e` 删掉对应行保存即可（或 `crontab -r`）
 
