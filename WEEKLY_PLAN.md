@@ -75,6 +75,7 @@
 - **接触内容**：
   - **Git 进阶与开源工作流**：`branch`、`merge`、冲突解决、`stash`、`revert` vs `reset`、`git log --oneline --graph`、Fork + Branch + Pull Request 标准流程
   - **Python 工程化起步**：`python3 -m venv` / `uv` 隔离环境、`pip`、`requirements.txt`、`pathlib`、`with open` 大文件流式读取、正则 `re`、`json`/`csv`/`PyYAML`
+  - **正则专项实战（1 天）**：高频元字符（`^ $`、`. * + ?`、`[] [^]`、`\d \w \s \S`、`{m,n}`）、`(...)` 捕获分组、贪婪 vs 非贪婪 `.*?`（直接用真实日志 + 配置文件出题演练）
 - **本周目标**：
   - [ ] 本仓库能熟练走分支开发并合并回 `main`；在本地完成选定开源项目的 Fork 与环境跑通
   - [ ] 写出 2 个 Python 配置/文本处理小工具（如解析并校验 YAML/JSON 配置）
