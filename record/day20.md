@@ -158,22 +158,3 @@ else:
    * `re.fullmatch` 前需先用 `isinstance(..., str)` 防数字类型崩溃；`port` 需补齐 `1 <= port <= 65535` 范围限制；报错统一走 `file=sys.stderr`。
    * 笔记代码段中 `form pathlib import Path` 拼写笔误已修正为 `from`。
    * *设计取舍记录*：当前缺少必填 key 时直接 `sys.exit(1)`（Fail-fast），因此缺 key 时不会继续校验其余已有字段；对于反复跑直到通过的 CLI 检查脚本可接受。
-
-
----
-
-## 四、今日勘误与踩坑复盘
-
-1. **激活虚拟环境连续手滑**：
-   * 直接执行 `.venv/bin/activate` 报 `Permission denied`：该脚本刻意不给 `+x` 权限，强制用户必须用 `source` 在当前终端进程执行才能修改 `PATH`。
-   * `sourcr` 拼写错误及 `./venv`（斜杠和点写反，应为 `.venv`）导致找不到文件。
-2. **`PyYAML` 导入报错**：写成 `from PyYAML import yaml` 被 Pylance 报错 `reportMissingImports`，安装包名与代码 `import` 名不同，直接 `import yaml` 即可。
-3. **方法漏加括号 `()`（踩了两次）**：
-   * `path.is_file` 和 `path.suffix.lower` 不加括号拿到的是**方法对象本身**而非返回值，导致 `.lower == ".json"` 永远为 `False`（`.json` 文件意外走进了 `yaml.safe_load` 分支）。
-4. **Pylance 变量未绑定提示（`reportPossiblyUnboundVariable`）**：
-   * 在 `match/case` 或 `try/except` 内部才给 `data` 赋值时，若存在未覆盖路径或未退出的异常分支，编辑器会报 `data` 可能未定义；养成先初始化 `data = None` 的习惯即可避免。
-5. **参数越界与字段校验细节**：
-   * 没传参时 `sys.argv[1]` 会报 `IndexError: list index out of range`（越界异常，非 C++ 段错误），必须先检查 `len(sys.argv) < 2`。
-   * `re.fullmatch` 前需先用 `isinstance(..., str)` 防数字类型崩溃；`port` 需补齐 `1 <= port <= 65535` 范围限制；报错统一走 `file=sys.stderr`。
-   * 笔记代码段中 `form pathlib import Path` 拼写笔误已修正为 `from`。
-   * *设计取舍记录*：当前缺少必填 key 时直接 `sys.exit(1)`（Fail-fast），因此缺 key 时不会继续校验其余已有字段；对于反复跑直到通过的 CLI 检查脚本可接受。
