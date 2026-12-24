@@ -47,3 +47,62 @@ res = subprocess.run(cmd, capture_output=True, text=True, timeout=5, check=True)
    * 初版先 `for` 打印了文本结果，最后 `if args.json: res_json = json.dumps(...)` 既未打印也没跳过文本分支；应将 JSON 分支放在打印前并用 `if args.json: ... return` 互斥输出。
 3. **VS Code 右上角运行按钮陷阱**：
    * 直接点击 ▶️ 会用系统 `/usr/bin/python3` 从软件安装目录启动，不走 `.venv` 且无法灵活传 `--json` 参数，日常 CLI 工具应坚持在终端手动运行。
+
+---
+
+## 四、优化前初版代码与改进对照
+
+### 1. 优化前初版代码（`/tmp/probe_lab/sys_probe.py`）
+```python
+import subprocess
+import sys
+import re
+import json
+import argparse
+
+parser=argparse.ArgumentParser()
+parser.add_argument("--json",action="store_true")
+args=parser.parse_args()
+
+def run_cmd(cmd:list[str]) -> str :
+    try:
+        res=subprocess.run(cmd,capture_output=True,text=True,timeout=5,check=True)
+        return res.stdout
+    
+    except(subprocess.CalledProcessError,subprocess.TimeoutExpired,FileNotFoundError) as e:
+        print(f"[ERROR] Command failed:{e}",file=sys.stderr)
+        sys.exit(1)
+
+result=dict()
+cmds=(["uptime","-p"],["free","-m"],["df","-Ph","/"],["ss","-lnt"])
+for cmd in cmds:
+    res=run_cmd(cmd)
+    if res:
+        match cmd:
+            case ["free","-m"]:
+                ans=re.search(r'Mem:(?:\s+\d+){5}\s+(\d+)',res)
+                if ans:
+                    result[str(cmd)]=ans.group(1)
+            case ["ss","-lnt"]:
+                ans=re.findall(r'LISTEN\s+\d+\s+\d+\s+(\S+)',res)
+                if ans:
+                    result[str(cmd)]=ans
+            case ["df","-Ph","/"]:
+                ans=re.search(r'(\d+)%',res)
+                if ans:
+                    result[str(cmd)]=ans.group(1)
+            case _:
+                result[str(cmd)]=res
+for i in result:
+    print(f"{i}:\n{result[i]}")
+
+if args.json:
+    res_json=json.dumps(result,indent=2)
+```
+
+### 2. 主要优化点说明
+1. **函数拆分与入口保护**：将采集逻辑抽成 `collect_metrics()`，主流程放进 `main()` 并加 `if __name__ == "__main__":`，后续方便做 `pytest` 单元测试或被其他模块导入。
+2. **输出互斥修复**：初版先 `for` 打印了文本结果，最后 `if args.json:` 只赋给了 `res_json` 变量而未 `print`；优化后改为 `if args.json: print(...) return` 互斥分支。
+3. **语义化字段与数据类型**：用 `"uptime"` / `"avail_mb"` / `"disk_pct"` / `"listening"` 替代 `str(cmd)`（如 `"['free', '-m']"`），并将数字结果转为 `int`、在 `run_cmd` 中顺手 `.strip()` 去掉末尾换行。
+4. **终端报告排版**：用 `f"{...:=^40}"`、`f"{...:<14}"` 及 `"\n  ".join(...)` 将输出对齐。
+
