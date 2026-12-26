@@ -5,3 +5,4 @@ PRIVATE_LOG.md
 __pycache__/
 
 
+.env

@@ -1,10 +1,12 @@
 import argparse
 import logging
+import os
 import sys
 import time
 from logging.handlers import RotatingFileHandler
 
 import requests
+from dotenv import load_dotenv
 
 
 def setup_logger(log_file: str) -> logging.Logger:
@@ -37,6 +39,12 @@ def probe_once(url: str, timeout: float) -> tuple[bool, str]:
     except requests.RequestException as e:
         return False, str(e)
 
+def send_alert(webhook_url:str,message:str,timeout:float=5.0) ->bool:
+    try:
+        resp=requests.post(webhook_url,json={"text":message},timeout=timeout)
+        return 200<=resp.status_code<400
+    except requests.RequestException:
+        return False
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Network Probe")
@@ -58,7 +66,16 @@ def main() -> None:
             logger.warning(f"round:{i};result:{res};detail:{message}")
 
         if fail_times >= 3 or fail_times == args.attempts:
-            logger.error(f"[ALERT] Fail times achieve:{fail_times}")
+            load_dotenv()
+            webhook_url=os.getenv("WEBHOOK_URL")
+            alert_msg=f"[ALERT] Fail times achieve:{fail_times}"
+            if webhook_url:
+                flag=send_alert(webhook_url,alert_msg)
+                if flag:
+                    logger.info("post success")
+                else:
+                    logger.warning("post failed")
+            logger.error(alert_msg)
             sys.exit(1)
 
         if i < args.attempts:
