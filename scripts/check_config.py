@@ -1,8 +1,9 @@
-import sys
-import re
 import json
-import yaml
+import re
+import sys
 from pathlib import Path
+
+import yaml
 
 if len(sys.argv) <2:
     print("Usage <PATH> Lack",file=sys.stderr)
@@ -34,7 +35,7 @@ if not isinstance(data,dict):
 flag0,flag1,flag2=1,1,1
 
 for i in ("service_name","port","env"):
-    if i not in data.keys():
+    if i not in data:
         print(f"Without key:{i}",file=sys.stderr)
         sys.exit(1)
     match i:

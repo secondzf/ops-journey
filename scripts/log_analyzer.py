@@ -1,7 +1,7 @@
 import argparse
-import sys
-import re
 import json
+import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -43,12 +43,12 @@ if args.json:
 else:
     title = f"Log Report: {path.name}"
     print(f"{title:=^40}")
-    for key in res:
+    for key,value in res.items():
         match key:
             case "total_lines"|"error_num":
                 nkey=f"{key}:"
-                print(f"{nkey:<16}{res[key]:>4}")
+                print(f"{nkey:<16}{value:>4}")
             case _:
                 print(f"{key}:")
-                for i,j in res[key]:
+                for i,j in value:
                     print(f"{i:<16}{j:>4}")
