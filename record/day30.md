@@ -100,18 +100,3 @@ pkill -f "http.server 8000" && rm -rf /tmp/demo_backend
    * 执行 `echo "<h1>...Nginx!</h1>"` 报错 `-bash: !: event not found`，带感叹号的字符串应使用单引号 `'...'` 或在 `!` 后留空格。
 4. **笔记命令笔误修正**：
    * `apt install -y Nginx` 应小写为 `nginx`；`--npproxy` 应为 `--noproxy`；`--directory` 需传目录 `/tmp/demo_backend`；`sites-abailable` 修正为 `sites-available`。
-
-
----
-
-## 三、今日排障与踩坑复盘
-
-1. **SSH 期间切代理 / 重启代理内核导致终端假死**：
-   * 保持 `ssh my-vps` 连接期间，若在本地来回开关 TUN 或重启代理内核，系统默认路由会在 `eth1` 与 `eth2` 之间突变，导致已建立的 SSH TCP 会话瞬间卡死无回显。
-   * 应对：SSH 期间尽量保持代理状态稳定；卡死时按 **`回车` → `~` → `.`** 强制断开重连，并在 `~/.ssh/config` 配置 `ServerAliveInterval 15` / `ServerAliveCountMax 3`。
-2. **`502 Bad Gateway` 真实排障定位（`8080` vs `8000`）**：
-   * 本地 `curl` 返回 `HTTP/1.1 502 Bad Gateway`，在 VPS 核查 `ss -ltnp | grep 8000` 发现后端活着，查看 `/var/log/nginx/error.log` 看到 `upstream: "http://127.0.0.1:8080/"` 报错 `Connection refused`，立刻定位 `demo.conf` 里误写成了 `8080`，用 `sudo sed -i 's/8080/8000/'` 修复重载后恢复 `200`。
-3. **Bash 双引号内 `!` 触发历史扩展**：
-   * 执行 `echo "<h1>...Nginx!</h1>"` 报错 `-bash: !: event not found`，带感叹号的字符串应使用单引号 `'...'` 或在 `!` 后留空格。
-4. **笔记命令笔误修正**：
-   * `apt install -y Nginx` 应小写为 `nginx`；`--npproxy` 应为 `--noproxy`；`--directory` 需传目录 `/tmp/demo_backend`；`sites-abailable` 修正为 `sites-available`。

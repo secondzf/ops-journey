@@ -122,7 +122,7 @@
 - **接触内容**：
   - 在云服务器部署最简 FastAPI Hello 服务并用 `systemd` 托管
   - Nginx 核心：`server_name`、`location`、`proxy_pass`、转发头（`Host`/`X-Real-IP`/`X-Forwarded-For`）、`nginx -t`
-  - 域名 DNS A 记录解析 + `certbot` 申请 Let's Encrypt 免费证书并验证自动续期；**通关 Bandit 15**（`openssl s_client`）
+  - 域名 DNS A 记录解析 + `certbot` 申请 Let's Encrypt 免费证书并验证自动续期（**约 Day 45 前购入域名后补做真实域名 + Certbot，Day 31 先用自签名证书跑通 Nginx HTTPS 443 全链路**）；**通关 Bandit 15**（`openssl s_client`）
 - **本周目标**：
   - [ ] 通过 `https://你的域名` 正常访问后端，HTTP 自动 301 跳转 HTTPS
 
