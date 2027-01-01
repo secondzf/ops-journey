@@ -1,5 +1,6 @@
 record/bandit/password.md
 PRIVATE_LOG.md
+PRIVATE_PROXY.md
 .venv/
 .vscode/
 __pycache__/
