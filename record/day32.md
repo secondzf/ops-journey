@@ -80,3 +80,20 @@
 | `502 Bad Gateway` | Nginx `error.log` → `ss -lntp` → `systemctl status` | `111: Connection refused`（后端挂了或端口写错） |
 | `403 Forbidden` | Nginx `error.log` → 运行用户与目录整条路径权限 | `13: Permission denied`（目录缺 `x` 权限或无默认页） |
 | 超时 / 空回复且无应用日志 | 本机 `curl` vs 外部 `curl` → `ss -lntp` 监听地址 → `ufw status` / 安全组 | 本机通、外部不通，防火墙未放行 |
+
+---
+
+## 4. 顺手解决：`git push`（SSH）走本地代理不卡顿
+
+- **现象**：代理对 `github.com` 测速正常，但 `git pull --rebase && git push` 与 `ssh -T git@github.com` 均卡死。
+- **原因**：测速/网页走的是 HTTP 代理端口（`127.0.0.1:7897`），而 `ssh` 默认不读取 `http_proxy` 环境变量，直接裸连或命中 Fake-IP 导致握手卡住。
+- **验证与解决**：在 `~/.ssh/config` 为 `github.com` 指定走 `ssh.github.com:443` 并通过 `nc -X connect` 经本地代理转发：
+  ```sshconfig
+  Host github.com
+      Hostname ssh.github.com
+      Port 443
+      User git
+      ProxyCommand nc -X connect -x 127.0.0.1:7897 %h %p
+  ```
+  随后 `ssh -T git@github.com` 与 `git pull --rebase && git push` 恢复秒连。
+
